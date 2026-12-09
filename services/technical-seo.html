@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical SEO | Shipra Chauhan — SEO Consultant</title>
+  <meta name="description" content="Technical SEO &amp; Site Architecture Optimization by Shipra Chauhan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why should Technical SEO be addressed before content or link building?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If search engines cannot crawl, render, or index your pages efficiently\u2014or if poor site architecture dilutes authority\u2014new content and backlinks will not reach their full ranking potential."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a Technical SEO audit check?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Technical SEO audit inspects crawl budget, robots.txt directives, XML sitemaps, canonical tags, redirect chains, 404 errors, duplicate content, Core Web Vitals, mobile usability, and structured data markup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do Core Web Vitals affect search performance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Core Web Vitals measure loading speed, interactivity, and visual stability. Strong performance improves user experience and supports competitive rankings when content relevance is comparable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you work with developers to implement Technical SEO fixes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Clear, prioritized technical specifications are provided so developers can implement sitemaps, schema markup, canonicals, and speed fixes cleanly."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="top-bar">
+      <div class="container top-bar__inner">
+        <div class="top-bar__left">
+          <span class="top-bar__tagline"><span class="top-bar__dot" aria-hidden="true"></span>SEO Consultant &amp; Organic Growth Strategist</span>
+        </div>
+        <div class="top-bar__right">
+          <a href="mailto:contact@shiprachauhan.com" class="top-bar__email">contact@shiprachauhan.com</a>
+          <div class="top-bar__socials">
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="top-bar__social-link" aria-label="LinkedIn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" /></svg>
+            </a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="top-bar__social-link" aria-label="Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar" aria-label="Main Navigation">
+      <div class="container navbar__inner">
+        <a href="../index.html" class="brand">
+          <span class="brand__mark" aria-hidden="true">SC</span>
+          <span>Shipra Chauhan<span class="brand__sub">SEO Consultant</span></span>
+        </a>
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../about.html" class="nav-link">About</a></li>
+          <li><a href="../services.html" class="nav-link is-active" aria-current="page">Services</a></li>
+          <li><a href="../blog.html" class="nav-link">Blog</a></li>
+          <li><a href="../contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="../contact.html" class="btn btn--primary btn--sm">Let's Connect</a>
+          <button type="button" class="nav-toggle" aria-label="Open navigation menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__header">
+        <span class="brand"><span class="brand__mark">SC</span><span>Shipra Chauhan</span></span>
+        <button type="button" class="mobile-drawer__close" aria-label="Close navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <div class="mobile-drawer__links">
+        <a href="../index.html" class="mobile-drawer__link">Home</a>
+        <a href="../about.html" class="mobile-drawer__link">About</a>
+        <a href="../services.html" class="mobile-drawer__link is-active">Services</a>
+        <a href="../blog.html" class="mobile-drawer__link">Blog</a>
+        <a href="../contact.html" class="mobile-drawer__link">Contact</a>
+      </div>
+      <a href="../contact.html" class="btn btn--primary">Let's Connect</a>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="about-split" style="gap:40px;">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="../services.html">Services</a>
+              <span aria-hidden="true">/</span>
+              <span>Technical SEO</span>
+            </nav>
+            <span class="eyebrow">Technical SEO &middot; Delhi</span>
+            <h1 class="section-title">Advanced Technical SEO Audit &amp; Services Delhi &mdash; Shipra Chauhan Technical SEO</h1>
+            <p class="section-subtitle" style="margin-bottom:14px;">
+              A technical SEO audit finds and fixes the underlying issues stopping a website from being properly crawled, indexed, and ranked &mdash; problems that no amount of content or link building can fix on their own. Shipra Chauhan provides technical SEO audit and services in Delhi built on manual, hands-on analysis, not a single automated tool report.
+            </p>
+            <p class="section-subtitle" style="margin-bottom:24px;">
+              Most sites carrying real technical debt don't show obvious symptoms. Traffic can look stable while crawl budget is being wasted on duplicate or low-value URLs, key pages sit unindexed, or Core Web Vitals are quietly capping how high a page can rank. A proper audit surfaces these issues before they compound.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;">
+              <a href="../contact.html" class="btn btn--primary">Book a Technical Audit &rarr;</a>
+              <a href="#website-audit" class="btn btn--secondary">See What's Covered &darr;</a>
+            </div>
+          </div>
+          <div class="service-media-reveal" data-reveal>
+            <img src="../assets/images/technical-hero.webp" alt="Advanced Technical SEO Audit & Services Delhi — Shipra Chauhan" width="560" height="350" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Website audit -->
+    <section class="section section--white" id="website-audit">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Website audit</span>
+          <h2 class="section-title">Full-Scale Website Audit Services Delhi for Maximum Crawlability &amp; Indexation Health</h2>
+          <p class="section-subtitle" style="margin-bottom:14px;">
+            Website audit services in Delhi start with one question: can Google actually find, crawl, and understand every page that matters on this site? An SEO audit at this level goes beyond a surface-level tool scan &mdash; it traces exactly how a search engine experiences the site, not just how it looks to a human visitor.
+          </p>
+          <p style="color:var(--charcoal-soft);">
+            The best technical SEO services separate genuine issues from noise. A tool might flag hundreds of "errors" that have no real ranking impact, while missing the two or three structural problems actually holding a site back. Knowing which is which comes from experience, not just running a crawler.
+          </p>
+        </div>
+
+        <div class="services-bento">
+          <article class="service-card" style="grid-column:span 6;" data-reveal>
+            <div>
+              <div class="service-card__top">
+                <div class="service-card__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                </div>
+                <span class="service-card__num">01</span>
+              </div>
+              <h3 class="service-card__title">In-Depth Website Crawlability Audit &amp; Rapid Crawl Errors Fix</h3>
+              <p class="service-card__desc" style="margin-bottom:12px;">
+                A website crawlability audit checks whether search engine bots can reach every page that should be indexed &mdash; reviewing internal linking depth, orphan pages, redirect chains, and crawl traps that waste crawl budget on pages with no ranking value. Crawl errors fix work typically starts here, because a page Google can't crawl has zero chance of ranking regardless of how good its content is.
+              </p>
+              <p class="service-card__desc">
+                Website crawlability audit services in Delhi should map the entire site structure first, then prioritize fixes by how much crawl budget or indexation potential each issue is actually costing &mdash; not just by error count.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 6;" data-reveal data-delay="80">
+            <div>
+              <div class="service-card__top">
+                <div class="service-card__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+                </div>
+                <span class="service-card__num">02</span>
+              </div>
+              <h3 class="service-card__title">Complete Indexability Audit &amp; Index Coverage Optimization</h3>
+              <p class="service-card__desc" style="margin-bottom:12px;">
+                Being crawlable doesn't guarantee being indexed. An indexability audit checks for issues like accidental noindex tags, conflicting canonical signals, thin or duplicate content getting excluded from the index, and pages blocked by robots.txt that were never meant to be blocked.
+              </p>
+              <p class="service-card__desc">
+                Index coverage optimization also means checking how the site performs under mobile-first indexing &mdash; since Google predominantly uses the mobile version of a site's content for indexing and ranking, any content, links, or structured data missing from the mobile version directly affects visibility.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 6;" data-reveal>
+            <div>
+              <div class="service-card__top">
+                <div class="service-card__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
+                </div>
+                <span class="service-card__num">03</span>
+              </div>
+              <h3 class="service-card__title">XML Sitemap Audit &amp; Robots.txt Directives Analysis</h3>
+              <p class="service-card__desc" style="margin-bottom:12px;">
+                An XML sitemap audit verifies that the sitemap accurately reflects the live, indexable pages on a site &mdash; no dead URLs, no missing important pages, no conflicting signals with canonical tags. A stale or inaccurate sitemap actively misleads search engines about what should be prioritized.
+              </p>
+              <p class="service-card__desc">
+                Robots.txt audit work checks that crawl directives aren't accidentally blocking important sections of the site, while confirming that low-value sections (internal search results, filtered URLs, staging paths) are properly restricted. Getting this balance right directly protects crawl budget &mdash; the finite amount of crawling attention a search engine allocates to a site.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 6;" data-reveal data-delay="80">
+            <div>
+              <div class="service-card__top">
+                <div class="service-card__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                </div>
+                <span class="service-card__num">04</span>
+              </div>
+              <h3 class="service-card__title">Advanced JavaScript SEO Rendering &amp; Log File Analysis Audit</h3>
+              <p class="service-card__desc" style="margin-bottom:12px;">
+                Sites built on JavaScript-heavy frameworks face a specific risk: content that renders perfectly for a user's browser but is invisible or delayed for search engine crawlers. A JavaScript SEO rendering audit checks how content actually appears to Googlebot after rendering, not just in the raw HTML source.
+              </p>
+              <p class="service-card__desc">
+                Log file analysis audit work goes a step further &mdash; reviewing server logs to see exactly which pages Googlebot is actually crawling, how often, and where it's wasting effort. This is one of the few technical SEO methods that shows real crawler behavior instead of simulated or assumed behavior.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Web Vitals -->
+    <section class="section section--cream">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Core Web Vitals</span>
+          <h2 class="section-title">Enterprise Core Web Vitals Optimization &amp; Site Speed Optimization Delhi</h2>
+          <p class="section-subtitle">
+            Core Web Vitals optimization directly affects both user experience and ranking potential. Site speed optimization in Delhi needs to account for the reality of mobile network conditions across the city, not just desktop performance under ideal lab conditions.
+          </p>
+        </div>
+
+        <div class="services-bento">
+          <article class="service-card" style="grid-column:span 4;" data-reveal>
+            <div>
+              <div class="service-card__top">
+                <div class="service-card__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>
+                </div>
+                <span class="trend-pill">LCP: Target &lt; 2.5s</span>
+              </div>
+              <h3 class="service-card__title">Fixing LCP (Largest Contentful Paint) &amp; Server Response Time (TTFB)</h3>
+              <p class="service-card__desc" style="margin-bottom:12px;">
+                LCP (Largest Contentful Paint) measures how quickly the main content of a page becomes visible to a user. Slow LCP is often caused by unoptimized images, render-blocking resources, or a slow server response.
+              </p>
+              <p class="service-card__desc">
+                What causes slow website speed frequently traces back to server response time and TTFB (Time to First Byte) &mdash; the delay before a browser receives even the first byte of a page's content. If TTFB is high, everything downstream, including LCP, is capped regardless of front-end optimization. Fixing this often means addressing hosting infrastructure, server-side caching, or database query performance before anything else.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 4;" data-reveal data-delay="80">
+            <div>
+              <div class="service-card__top">
+                <div class="service-card__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                </div>
+                <span class="trend-pill">INP: Target &lt; 200ms</span>
+              </div>
+              <h3 class="service-card__title">Optimizing INP (Interaction to Next Paint) &amp; JavaScript Execution</h3>
+              <p class="service-card__desc" style="margin-bottom:12px;">
+                INP (Interaction to Next Paint) measures how responsive a page feels when a user actually interacts with it &mdash; clicking a button, opening a menu, filling a form. Heavy, unoptimized JavaScript execution is the most common cause of poor INP scores.
+              </p>
+              <p class="service-card__desc">
+                How to fix Core Web Vitals issues around INP usually involves breaking up long JavaScript tasks, deferring non-critical scripts, and reducing the amount of work the main thread has to do in response to user input.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 4;" data-reveal data-delay="160">
+            <div>
+              <div class="service-card__top">
+                <div class="service-card__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="3" y1="9" x2="21" y2="9" /></svg>
+                </div>
+                <span class="trend-pill">CLS: Target &lt; 0.1</span>
+              </div>
+              <h3 class="service-card__title">Eliminating CLS (Cumulative Layout Shift) for Stable Visual Rendering</h3>
+              <p class="service-card__desc" style="margin-bottom:12px;">
+                CLS (Cumulative Layout Shift) measures unexpected layout movement &mdash; images loading without reserved space, ads or embeds shifting content after the page appears loaded, fonts swapping in and pushing text around. Beyond being frustrating for users, unstable layouts are penalized as a ranking signal.
+              </p>
+              <p class="service-card__desc">
+                The impact of site speed on rankings compounds across all three Core Web Vitals metrics together. A site can pass one metric and still underperform if the other two are ignored &mdash; which is why these need to be diagnosed and fixed as a set, not in isolation.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture & trust signals -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Architecture &amp; trust signals</span>
+          <h2 class="section-title">Architecture Integrity, HTTPS Security &amp; Structured Data Implementation</h2>
+          <p class="section-subtitle">
+            A technical SEO checklist covers far more than speed and crawlability. Website performance audit work also needs to confirm that the site's architecture, security, and structured data are all correctly configured &mdash; issues here are often invisible to a normal site visitor but directly affect how search engines evaluate the site.
+          </p>
+        </div>
+
+        <div class="services-bento">
+          <article class="service-card" style="grid-column:span 4;" data-reveal>
+            <div>
+              <h3 class="service-card__title">Canonical Tags Management &amp; Faceted Navigation Resolution</h3>
+              <p class="service-card__desc" style="margin-bottom:12px;">
+                Canonical tags tell search engines which version of a page should be treated as the authoritative one when duplicate or near-duplicate content exists. Misconfigured canonical tags are one of the most common causes of the wrong page ranking, or of two pages competing against each other in search results.
+              </p>
+              <p class="service-card__desc">
+                Faceted navigation and canonicalization is a particular challenge for sites with filters &mdash; size, color, price range, category combinations &mdash; since each filter combination can generate a new, often near-duplicate URL. Left unmanaged, this can create thousands of low-value indexed pages that dilute a site's overall authority and waste crawl budget.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 4;" data-reveal data-delay="80">
+            <div>
+              <h3 class="service-card__title">JSON-LD Structured Data Implementation &amp; Rich Results Schema</h3>
+              <p class="service-card__desc" style="margin-bottom:12px;">
+                Structured data helps search engines understand exactly what a page is about &mdash; a product, a service, an article, a local business &mdash; in a machine-readable format. JSON-LD is the format Google recommends, implemented as a separate script block rather than embedded inline in HTML.
+              </p>
+              <p class="service-card__desc">
+                Schema markup and rich results go hand in hand: correctly implemented structured data is what makes a page eligible for enhanced search result features like star ratings, FAQ dropdowns, or breadcrumb trails &mdash; all of which improve click-through rate even without a change in ranking position.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 4;" data-reveal data-delay="160">
+            <div>
+              <h3 class="service-card__title">Comprehensive Mobile-Friendliness Audit &amp; HTTPS Security Validation</h3>
+              <p class="service-card__desc" style="margin-bottom:12px;">
+                A mobile-friendliness audit checks tap target sizing, text readability without zooming, viewport configuration, and whether content or functionality is missing on mobile compared to desktop &mdash; critical given mobile-first indexing.
+              </p>
+              <p class="service-card__desc">
+                HTTPS security validation confirms the entire site is served securely, with no mixed-content warnings, expired certificates, or insecure redirect chains. Beyond being a minor ranking factor on its own, HTTPS is a baseline trust signal &mdash; a site without it raises red flags for both users and search engines before any other evaluation happens.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warning Signs & Why it matters -->
+    <section class="section section--cream">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Warning Signs</span>
+          <h2 class="section-title">Critical Signs Your Website Needs a Technical Audit &amp; SEO Health Check</h2>
+          <p class="section-subtitle">
+            Certain signs your website needs a technical audit tend to repeat across cases. An SEO health check at the first sign of any of these can catch a fixable issue before it causes lasting ranking damage.
+          </p>
+        </div>
+
+        <div class="services-bento" style="margin-bottom:56px;">
+          <article class="service-card" style="grid-column:span 3;" data-reveal>
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+              </div>
+              <p class="service-card__desc" style="font-weight:600;color:var(--charcoal);">A sudden, unexplained drop in organic traffic</p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 3;" data-reveal data-delay="60">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+              </div>
+              <p class="service-card__desc" style="font-weight:600;color:var(--charcoal);">Pages that used to rank no longer appearing in search results</p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 3;" data-reveal data-delay="120">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+              </div>
+              <p class="service-card__desc" style="font-weight:600;color:var(--charcoal);">A site that feels noticeably slow or sluggish on mobile</p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 3;" data-reveal data-delay="180">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+              </div>
+              <p class="service-card__desc" style="font-weight:600;color:var(--charcoal);">Recent redesign or platform migration that wasn't followed by a technical review</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Why it matters</span>
+          <h2 class="section-title">Why Technical SEO Matters &amp; How Google Crawls a Website in 2026</h2>
+          <p class="section-subtitle" style="margin-bottom:14px;">
+            Why technical SEO matters comes down to a simple reality: it's the layer everything else depends on. The best content strategy and the strongest backlink profile can't overcome a site Google can't properly crawl, index, or render.
+          </p>
+          <p style="color:var(--charcoal-soft);">
+            How Google crawls a website in 2026 starts with Googlebot discovering URLs through sitemaps, internal links, and external links, then rendering the page much like a browser would to evaluate its content &mdash; including JavaScript-rendered content, though this rendering happens on a delay compared to initial crawling. Pages are then evaluated for indexing based on content quality, uniqueness, and technical signals like canonical tags, before finally being ranked against the specific search query they're relevant to. A breakdown at any one of these stages prevents a page from ever reaching its potential regardless of how strong the content itself is.
+          </p>
+        </div>
+
+        <div class="services-bento">
+          <article class="service-card" style="grid-column:span 3;" data-reveal>
+            <div>
+              <span class="service-card__num" style="display:inline-block;margin-bottom:10px;">01</span>
+              <h3 class="service-card__title">Crawling</h3>
+              <p class="service-card__desc">Googlebot discovers URLs through sitemaps, internal links, and external links.</p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 3;" data-reveal data-delay="60">
+            <div>
+              <span class="service-card__num" style="display:inline-block;margin-bottom:10px;">02</span>
+              <h3 class="service-card__title">Rendering</h3>
+              <p class="service-card__desc">The page is rendered much like a browser to evaluate its content, including JavaScript-rendered content.</p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 3;" data-reveal data-delay="120">
+            <div>
+              <span class="service-card__num" style="display:inline-block;margin-bottom:10px;">03</span>
+              <h3 class="service-card__title">Indexing</h3>
+              <p class="service-card__desc">Pages are evaluated for indexing based on content quality, uniqueness, and technical signals.</p>
+            </div>
+          </article>
+
+          <article class="service-card" style="grid-column:span 3;" data-reveal data-delay="180">
+            <div>
+              <span class="service-card__num" style="display:inline-block;margin-bottom:10px;">04</span>
+              <h3 class="service-card__title">Ranking</h3>
+              <p class="service-card__desc">Indexed pages are ranked against the specific search query they're relevant to.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Service-Specific FAQ Section -->
+    <section class="section section--cream" id="service-faq">
+      <div class="container faq-layout">
+        <div class="faq-sticky" data-reveal="left">
+          <span class="eyebrow">Service FAQ</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle" style="margin-bottom:24px;">
+            Common questions about scope, implementation, and expectations for this service.
+          </p>
+          <a href="../contact.html" class="btn--services">
+            Ask a Question <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="faq-list" data-reveal="right">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-question" aria-expanded="true">
+              Why should Technical SEO be addressed before content or link building?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer__inner"><div class="faq-answer__content">
+              If search engines cannot crawl, render, or index your pages efficiently—or if poor site architecture dilutes authority—new content and backlinks will not reach their full ranking potential.
+            </div></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              What does a Technical SEO audit check?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer__inner"><div class="faq-answer__content">
+              A Technical SEO audit inspects crawl budget, robots.txt directives, XML sitemaps, canonical tags, redirect chains, 404 errors, duplicate content, Core Web Vitals, mobile usability, and structured data markup.
+            </div></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              How do Core Web Vitals affect search performance?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer__inner"><div class="faq-answer__content">
+              Core Web Vitals measure loading speed, interactivity, and visual stability. Strong performance improves user experience and supports competitive rankings when content relevance is comparable.
+            </div></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              Do you work with developers to implement Technical SEO fixes?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer__inner"><div class="faq-answer__content">
+              Yes. Clear, prioritized technical specifications are provided so developers can implement sitemaps, schema markup, canonicals, and speed fixes cleanly.
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box" data-reveal>
+          <div class="cta-box__content">
+            <h2 class="cta-box__title">Ready to Improve Your Website's Visibility?</h2>
+            <p class="cta-box__desc">Let's talk about how Technical SEO can support your organic growth goals.</p>
+          </div>
+          <div class="cta-box__actions">
+            <a href="../contact.html" class="btn btn--white">Book a Consultation</a>
+            <a href="../contact.html" class="btn btn--outline-white">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="brand footer-brand">
+            <span class="brand__mark" aria-hidden="true">SC</span>
+            <span>Shipra Chauhan<span class="brand__sub" style="color:#FCE4EC;">SEO Consultant</span></span>
+          </a>
+          <p class="footer-desc">Helping businesses build strong search foundations, attract high-intent organic traffic, and grow sustainably through smart SEO strategies.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../services.html">Services</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">SEO Services</h3>
+          <ul class="footer-links">
+            <li><a href="on-page-seo.html">On-Page SEO</a></li>
+            <li><a href="technical-seo.html">Technical SEO</a></li>
+            <li><a href="off-page-seo.html">Off-Page SEO</a></li>
+            <li><a href="local-seo.html">Local SEO</a></li>
+            <li><a href="ecommerce-seo.html">Ecommerce SEO</a></li>
+            <li><a href="geo-services.html">Generative Engine Optimization</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Contact Info</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:contact@shiprachauhan.com">contact@shiprachauhan.com</a></li>
+            <li><a href="mailto:info@shiprachauhan.in">info@shiprachauhan.in</a></li>
+            <li><a href="tel:+919718159724">+91 97181 59724</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Shipra Chauhan. All rights reserved.</p>
+        <p>SEO Consultant Portfolio</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+  </button>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
