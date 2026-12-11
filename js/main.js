@@ -402,4 +402,182 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // 12. 4-Second Consultation Popup (Every Page, Fresh 4s Timer, Max One Open)
+  const POPUP_DELAY_MS = 4000;
+  let activeEscHandler = null;
+
+  const clearPopupTimer = () => {
+    if (window.__scPopupTimer) {
+      window.clearTimeout(window.__scPopupTimer);
+      window.__scPopupTimer = null;
+    }
+  };
+
+  const removeExistingPopup = () => {
+    const existing = document.getElementById('scPopupOverlay');
+    if (existing) existing.remove();
+    if (activeEscHandler) {
+      document.removeEventListener('keydown', activeEscHandler);
+      activeEscHandler = null;
+    }
+    document.body.style.overflow = '';
+  };
+
+  const openPopup = () => {
+    // Guarantee only one popup exists at a time
+    if (document.getElementById('scPopupOverlay')) return;
+
+    const overlay = document.createElement('div');
+    overlay.id = 'scPopupOverlay';
+    overlay.className = 'sc-popup-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'scPopupTitle');
+
+    overlay.innerHTML = `
+      <div class="sc-popup-dialog">
+        <div class="sc-popup-header">
+          <button type="button" class="sc-popup-close" id="scPopupClose" aria-label="Close consultation popup">&times;</button>
+          <span class="sc-popup-eyebrow">Quick Consultation</span>
+          <h2 class="sc-popup-title" id="scPopupTitle">Request a Callback</h2>
+          <p class="sc-popup-subtitle">Share your details below and Shipra Chauhan will get back to you shortly.</p>
+        </div>
+        <div class="sc-popup-body">
+          <form class="sc-popup-form" id="scPopupForm" novalidate>
+            <div class="form-group">
+              <label for="scPopupName">Full Name *</label>
+              <input type="text" id="scPopupName" name="fullName" class="form-control" placeholder="Enter your full name" required />
+              <span class="form-error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="scPopupPhone">Contact Number *</label>
+              <input type="tel" id="scPopupPhone" name="contactNumber" class="form-control" placeholder="+91 98765 43210" required />
+              <span class="form-error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="scPopupEmail">Email Address *</label>
+              <input type="email" id="scPopupEmail" name="email" class="form-control" placeholder="you@company.com" required />
+              <span class="form-error" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="btn btn--primary sc-popup-submit">Submit</button>
+            <div class="sc-popup-status" id="scPopupStatus" role="status" aria-live="polite">
+              Opening your email client to send this inquiry to <a id="scPopupMailto" href="mailto:contact@shiprachauhan.com" style="text-decoration:underline;font-weight:700;">contact@shiprachauhan.com</a>.
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+    const previousOverflow = document.body.style.overflow;
+    const closeBtn = overlay.querySelector('#scPopupClose');
+    const form = overlay.querySelector('#scPopupForm');
+    const statusBox = overlay.querySelector('#scPopupStatus');
+    const mailtoAnchor = overlay.querySelector('#scPopupMailto');
+
+    const closePopup = () => {
+      overlay.classList.remove('is-open');
+      document.body.style.overflow = previousOverflow;
+      if (activeEscHandler) {
+        document.removeEventListener('keydown', activeEscHandler);
+        activeEscHandler = null;
+      }
+      window.setTimeout(() => {
+        if (overlay.parentNode) overlay.remove();
+      }, 300);
+    };
+
+    activeEscHandler = (e) => {
+      if (e.key === 'Escape') closePopup();
+    };
+
+    requestAnimationFrame(() => {
+      overlay.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closePopup);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closePopup();
+    });
+    document.addEventListener('keydown', activeEscHandler);
+
+    const setFieldError = (input, msg) => {
+      const group = input.closest('.form-group');
+      const err = group ? group.querySelector('.form-error') : null;
+      input.classList.toggle('is-invalid', Boolean(msg));
+      if (err) err.textContent = msg || '';
+    };
+
+    form.querySelectorAll('input').forEach((inp) => {
+      inp.addEventListener('input', () => setFieldError(inp, ''));
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = form.querySelector('#scPopupName');
+      const phoneInput = form.querySelector('#scPopupPhone');
+      const emailInput = form.querySelector('#scPopupEmail');
+      let valid = true;
+
+      const nameVal = nameInput.value.trim();
+      const phoneVal = phoneInput.value.trim();
+      const emailVal = emailInput.value.trim();
+
+      if (!nameVal || nameVal.length < 2) {
+        setFieldError(nameInput, 'Please enter your full name.');
+        valid = false;
+      } else {
+        setFieldError(nameInput, '');
+      }
+
+      const phoneDigits = phoneVal.replace(/\D/g, '');
+      if (!phoneVal || !/^[+\d\s()-]+$/.test(phoneVal) || phoneDigits.length < 7 || phoneDigits.length > 15) {
+        setFieldError(phoneInput, 'Please enter a valid contact number.');
+        valid = false;
+      } else {
+        setFieldError(phoneInput, '');
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        setFieldError(emailInput, 'Please enter a valid email address.');
+        valid = false;
+      } else {
+        setFieldError(emailInput, '');
+      }
+
+      if (valid) {
+        const subject = encodeURIComponent(`Callback Request — ${nameVal}`);
+        const body = encodeURIComponent(
+          `Full Name: ${nameVal}\nContact Number: ${phoneVal}\nEmail Address: ${emailVal}`
+        );
+        const href = `mailto:contact@shiprachauhan.com?subject=${subject}&body=${body}`;
+        if (mailtoAnchor) mailtoAnchor.setAttribute('href', href);
+        if (statusBox) statusBox.classList.add('is-visible');
+        window.location.href = href;
+      }
+    });
+  };
+
+  const startFreshPopupTimer = () => {
+    clearPopupTimer();
+    removeExistingPopup();
+    window.__scPopupTimer = window.setTimeout(openPopup, POPUP_DELAY_MS);
+  };
+
+  startFreshPopupTimer();
+
+  // Clean up when leaving a page and restart cleanly on bfcache restore
+  window.addEventListener('pagehide', () => {
+    clearPopupTimer();
+    removeExistingPopup();
+  });
+
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      startFreshPopupTimer();
+    }
+  });
 });
