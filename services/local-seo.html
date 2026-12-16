@@ -7,8 +7,9 @@
   <meta name="description" content="Local SEO &amp; Google Business Profile optimization by Shipra Chauhan." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="../css/styles.css?v=3d28" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,7 +51,7 @@
 }
   </script>
 </head>
-<body>
+<body data-page="local-seo">
   <header class="site-header">
     <div class="top-bar">
       <div class="container top-bar__inner">
@@ -58,6 +59,7 @@
           <span class="top-bar__tagline"><span class="top-bar__dot" aria-hidden="true"></span>SEO Consultant &amp; Organic Growth Strategist</span>
         </div>
         <div class="top-bar__right">
+          <a href="tel:+919718159724" class="top-bar__email top-bar__phone" aria-label="Call Shipra Chauhan"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>+91 97181 59724</a>
           <a href="mailto:contact@shiprachauhan.com" class="top-bar__email">contact@shiprachauhan.com</a>
           <div class="top-bar__socials">
             <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="top-bar__social-link" aria-label="LinkedIn">
@@ -74,7 +76,6 @@
     <nav class="navbar" aria-label="Main Navigation">
       <div class="container navbar__inner">
         <a href="../index.html" class="brand">
-          <span class="brand__mark" aria-hidden="true">SC</span>
           <span>Shipra Chauhan<span class="brand__sub">SEO Consultant</span></span>
         </a>
         <ul class="nav-menu">
@@ -96,12 +97,6 @@
 
   <div class="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer__panel">
-      <div class="mobile-drawer__header">
-        <span class="brand"><span class="brand__mark">SC</span><span>Shipra Chauhan</span></span>
-        <button type="button" class="mobile-drawer__close" aria-label="Close navigation menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
-        </button>
-      </div>
       <div class="mobile-drawer__links">
         <a href="../index.html" class="mobile-drawer__link">Home</a>
         <a href="../about.html" class="mobile-drawer__link">About</a>
@@ -136,34 +131,50 @@
             <a href="../contact.html" class="btn btn--primary">Book GBP Optimization &rarr;</a>
           </div>
           <div class="service-media-reveal" data-reveal>
-            <img src="../assets/images/local-hero.webp" alt="High-Impact Local SEO Services Delhi — Shipra Chauhan" width="560" height="350" />
+            <img decoding="async" loading="lazy" src="../assets/images/local-hero.webp" alt="High-Impact Local SEO Services Delhi — Shipra Chauhan" width="560" height="350" />
           </div>
         </div>
       </div>
     </section>
+    <nav class="all-services-nav" aria-label="All SEO and GEO Services">
+      <div class="container">
+        <div class="all-services-nav__grid">
+          <a href="on-page-seo.html" class="all-services-nav__btn">On-Page SEO</a>
+          <a href="technical-seo.html" class="all-services-nav__btn">Technical SEO</a>
+          <a href="off-page-seo.html" class="all-services-nav__btn">Off-Page SEO</a>
+          <a href="local-seo.html" class="all-services-nav__btn is-current" aria-current="page">Local SEO</a>
+          <a href="ecommerce-seo.html" class="all-services-nav__btn">E-commerce SEO</a>
+          <a href="geo-services.html" class="all-services-nav__btn">GEO Services</a>
+        </div>
+      </div>
+    </nav>
+
+
 
     <!-- Profile Foundations -->
     <section class="section section--white">
       <div class="container">
-        <div class="section-header" data-reveal>
+        <div class="section-header section-header--center service-centered-header" data-reveal>
           <span class="eyebrow">Profile Foundations</span>
           <h2 class="section-title">Comprehensive Google Business Profile Optimization &amp; GBP Optimization Services</h2>
           <p class="section-subtitle" style="margin-bottom:14px;">
             Google Business Profile optimization starts with the basics done correctly &mdash; accurate categories, complete attributes, and a business description that actually describes what the business does, rather than stuffing it with keywords. GBP optimization services that stop there, though, are only half-finished. Google Business listing optimization also means keeping the profile active: regular posts, updated photos, correctly logged hours, and prompt responses to questions and reviews.
           </p>
-          <p style="color:var(--charcoal-soft);">
+          <p class="section-subtitle">
             A Google Business Profile is, functionally, a live ranking factor &mdash; it's checked and re-weighted continuously, not audited once and forgotten.
           </p>
         </div>
 
-        <div class="services-bento">
-          <article class="service-card" style="grid-column:span 6;" data-reveal>
+        <div class="sc-coverflow" id="localGbpCoverflow" aria-label="Google Business Profile 3D Coverflow" data-reveal>
+          <button type="button" class="sc-carousel-btn sc-coverflow__arrow sc-coverflow__arrow--prev" id="localGbpPrev" aria-label="Previous GBP card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div class="sc-coverflow__viewport">
+            <div class="sc-coverflow__track">
+          <article class="service-card sc-coverflow__card is-active" data-cf-idx="0">
             <div>
               <div class="service-card__top">
                 <div class="service-card__icon" aria-hidden="true">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
                 </div>
-                <span class="service-card__num">01</span>
               </div>
               <h3 class="service-card__title">Strategic Category Selection, Business Listing Management &amp; Geotagged Media</h3>
               <p class="service-card__desc" style="margin-bottom:12px;">
@@ -175,13 +186,12 @@
             </div>
           </article>
 
-          <article class="service-card" style="grid-column:span 6;" data-reveal data-delay="80">
+          <article class="service-card sc-coverflow__card" data-cf-idx="1">
             <div>
               <div class="service-card__top">
                 <div class="service-card__icon" aria-hidden="true">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
                 </div>
-                <span class="service-card__num">02</span>
               </div>
               <h3 class="service-card__title">Google Map Pack Ranking &amp; Dominating the Local Pack in Competitive Zones</h3>
               <p class="service-card__desc" style="margin-bottom:12px;">
@@ -193,13 +203,12 @@
             </div>
           </article>
 
-          <article class="service-card" style="grid-column:span 6;" data-reveal>
+          <article class="service-card sc-coverflow__card" data-cf-idx="2">
             <div>
               <div class="service-card__top">
                 <div class="service-card__icon" aria-hidden="true">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>
                 </div>
-                <span class="service-card__num">03</span>
               </div>
               <h3 class="service-card__title">Local Search Visibility &amp; Geo-Grid Heatmap Proximity Tracking</h3>
               <p class="service-card__desc" style="margin-bottom:12px;">
@@ -211,13 +220,12 @@
             </div>
           </article>
 
-          <article class="service-card" style="grid-column:span 6;" data-reveal data-delay="80">
+          <article class="service-card sc-coverflow__card" data-cf-idx="3">
             <div>
               <div class="service-card__top">
                 <div class="service-card__icon" aria-hidden="true">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
                 </div>
-                <span class="service-card__num">04</span>
               </div>
               <h3 class="service-card__title">Map Spam Fighting, Profile Protection &amp; GBP Suspension Reinstatement</h3>
               <p class="service-card__desc" style="margin-bottom:12px;">
@@ -228,6 +236,10 @@
               </p>
             </div>
           </article>
+            </div>
+          </div>
+          <button type="button" class="sc-carousel-btn sc-coverflow__arrow sc-coverflow__arrow--next" id="localGbpNext" aria-label="Next GBP card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          <div class="sc-carousel-dots sc-coverflow__dots" id="localGbpDots" aria-label="GBP slides"></div>
         </div>
       </div>
     </section>
@@ -235,15 +247,22 @@
     <!-- Citation Consistency & Signals / Structured Data -->
     <section class="section section--cream">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <span class="eyebrow">Citation Consistency</span>
-          <h2 class="section-title">Accurate NAP Consistency &amp; Local Citation Building Services</h2>
-          <p class="section-subtitle" style="margin-bottom:14px;">
-            NAP consistency &mdash; Name, Address, Phone number matching exactly across every online listing &mdash; remains one of the more mechanical but high-impact local ranking factors. Local citation building services exist because Google cross-references how a business's information appears across the web; inconsistent NAP data (a suite number missing here, an old phone number there) creates doubt in that cross-referencing process.
-          </p>
-          <p style="color:var(--charcoal-soft);">
-            Citation building isn't just about volume of listings &mdash; a business with fifty consistent, accurate citations outperforms one with two hundred where the address doesn't match across a third of them.
-          </p>
+        <div class="section-header service-split-row" data-reveal>
+          <div class="service-split-row__copy">
+            <span class="eyebrow">Citation Consistency</span>
+            <h2 class="section-title">Accurate NAP Consistency &amp; Local Citation Building Services</h2>
+            <p class="section-subtitle" style="margin-bottom:14px;">
+              NAP consistency &mdash; Name, Address, Phone number matching exactly across every online listing &mdash; remains one of the more mechanical but high-impact local ranking factors. Local citation building services exist because Google cross-references how a business's information appears across the web; inconsistent NAP data (a suite number missing here, an old phone number there) creates doubt in that cross-referencing process.
+            </p>
+            <p class="section-subtitle">
+              Citation building isn't just about volume of listings &mdash; a business with fifty consistent, accurate citations outperforms one with two hundred where the address doesn't match across a third of them.
+            </p>
+          </div>
+          <div class="service-split-row__visual">
+            <img decoding="async" src="../assets/images/local-multi.webp"
+              alt="Accurate NAP Consistency and Local Citation Building Services"
+              class="service-split-row__img" width="540" height="360" loading="lazy" />
+          </div>
         </div>
 
         <div class="services-bento" style="margin-bottom:52px;">
@@ -272,15 +291,22 @@
           </article>
         </div>
 
-        <div class="section-header" data-reveal>
-          <span class="eyebrow">Signals &amp; Structured Data</span>
-          <h2 class="section-title">Local Search Algorithm Signals: Review Management &amp; Local Schema Markup</h2>
-          <p class="section-subtitle" style="margin-bottom:14px;">
-            The local search algorithm weighs on-profile signals (categories, completeness, posts), off-profile signals (citations, links), and behavioral signals (reviews, click-through, direction requests) together. Review management sits at the center of this because reviews influence both the algorithm directly and a customer's decision to actually call or visit.
-          </p>
-          <p style="color:var(--charcoal-soft);">
-            Review signals aren't just about star rating &mdash; response rate, response time, and review recency all factor into how Google and prospective customers evaluate a profile.
-          </p>
+        <div class="section-header service-split-row" data-reveal>
+          <div class="service-split-row__copy">
+            <span class="eyebrow">Signals &amp; Structured Data</span>
+            <h2 class="section-title">Local Search Algorithm Signals: Review Management &amp; Local Schema Markup</h2>
+            <p class="section-subtitle" style="margin-bottom:14px;">
+              The local search algorithm weighs on-profile signals (categories, completeness, posts), off-profile signals (citations, links), and behavioral signals (reviews, click-through, direction requests) together. Review management sits at the center of this because reviews influence both the algorithm directly and a customer's decision to actually call or visit.
+            </p>
+            <p class="section-subtitle">
+              Review signals aren't just about star rating &mdash; response rate, response time, and review recency all factor into how Google and prospective customers evaluate a profile.
+            </p>
+          </div>
+          <div class="service-split-row__visual">
+            <img decoding="async" src="../assets/images/blog-seo-strategy.webp"
+              alt="Local Search Algorithm Signals, Review Management and Schema Analytics"
+              class="service-split-row__img" width="540" height="360" loading="lazy" />
+          </div>
         </div>
 
         <div class="services-bento">
@@ -314,10 +340,10 @@
     <!-- Local vs Organic & Enterprise / Multi-Location -->
     <section class="section section--white">
       <div class="container">
-        <div class="section-header" data-reveal>
+        <div class="section-header section-header--center service-centered-header" data-reveal>
           <span class="eyebrow">Local vs Organic</span>
           <h2 class="section-title">Local SEO vs Organic SEO: How to Rank in Google Map Pack Delhi</h2>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px;">
             <span class="trend-pill">Local SEO Map Pack &amp; Geo-Intent</span>
             <span class="trend-pill" style="background:var(--cream);color:var(--charcoal);">layered together &rarr;</span>
             <span class="trend-pill" style="background:var(--cream);color:var(--charcoal-soft);">Organic SEO The 10 Blue Links</span>
@@ -325,7 +351,7 @@
           <p class="section-subtitle" style="margin-bottom:14px;">
             Local SEO vs organic SEO is a distinction worth being precise about &mdash; organic SEO competes for the standard "10 blue links" results, while local SEO competes specifically for the map pack and localized organic results shown for geo-intent searches. A business can rank well organically for its services and still be invisible in the map pack if GBP and citation signals haven't been addressed separately.
           </p>
-          <p style="color:var(--charcoal-soft);">
+          <p class="section-subtitle">
             How to rank in Google map pack Delhi searches specifically comes down to treating the map pack as its own ranking system with its own signal set &mdash; GBP optimization, citations, and reviews &mdash; layered on top of, not instead of, standard on-page and technical SEO work. Importance of GBP optimization becomes clearest in exactly this scenario: it's often the single highest-leverage lever for a business trying to win local, geo-intent traffic.
           </p>
         </div>
@@ -349,7 +375,7 @@
 
           <div class="about-visual" data-reveal="right">
             <div class="service-media-reveal" data-reveal>
-              <img src="../assets/images/local-multi.webp" alt="Scalable Enterprise Models Local SEO Services for Multi-Location Business Delhi" width="560" height="380" />
+              <img decoding="async" loading="lazy" src="../assets/images/local-multi.webp" alt="Scalable Enterprise Models Local SEO Services for Multi-Location Business Delhi" width="560" height="380" />
             </div>
           </div>
         </div>
@@ -409,12 +435,22 @@
         <div class="faq-sticky" data-reveal="left">
           <span class="eyebrow">Service FAQ</span>
           <h2 class="section-title">Frequently Asked Questions</h2>
+          <div class="faq-heading-accent" aria-hidden="true">
+            <span class="faq-heading-accent__line"></span>
+            <span class="faq-heading-accent__dot"></span>
+            <span class="faq-heading-accent__line faq-heading-accent__line--short"></span>
+          </div>
           <p class="section-subtitle" style="margin-bottom:24px;">
             Common questions about scope, implementation, and expectations for this service.
           </p>
           <a href="../contact.html" class="btn--services">
             Ask a Question <span class="btn-arrow" aria-hidden="true">&rarr;</span>
           </a>
+          <div class="faq-visual">
+            <img decoding="async" src="../assets/images/blog-seo-strategy.webp"
+              alt="SEO Strategy and Organic Search Performance Analytics"
+              class="faq-visual__img" width="520" height="360" loading="lazy" />
+          </div>
         </div>
 
         <div class="faq-list" data-reveal="right">
@@ -454,6 +490,32 @@
               Yes. Thoughtful, consistent review responses demonstrate active local profile engagement to both prospective customers and local search algorithms.
             </div></div></div>
           </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              Which Google Business Profile signals have the biggest impact on Map Pack rankings?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer__inner">
+                <div class="faq-answer__content">
+                  Primary and secondary category accuracy, verified business proximity, complete service listings, consistent NAP citations across trusted directories, and steady review velocity with owner responses are the strongest controllable signals for Map Pack visibility.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              How do you track local ranking performance across different neighborhoods in Delhi?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer__inner">
+                <div class="faq-answer__content">
+                  We use geo-grid proximity tracking across specific Delhi business hubs rather than a single city-wide average, showing exactly where your Google Business Profile ranks block by block for high-intent local searches.
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -472,6 +534,64 @@
         </div>
       </div>
     </section>
+
+    <!-- Inline Contact / Enquiry Form (After FAQ, Before Footer) -->
+    <section class="section section--cream inline-enquiry-section" id="inline-enquiry">
+      <div class="container">
+        <div class="inline-enquiry-card">
+          <div class="inline-enquiry-card__header">
+            <span class="eyebrow">Direct Enquiry</span>
+            <h2 class="section-title" style="margin-bottom:8px;">Send Your SEO &amp; GEO Enquiry</h2>
+            <p class="section-subtitle">
+              Fill out the details below and submit to open your email application pre-filled with your message for Shipra Chauhan.
+            </p>
+          </div>
+          <form class="sc-inline-enquiry-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Full Name *
+                  <input type="text" name="fullName" class="form-control" placeholder="Enter your full name" required />
+                </label>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label>Phone Number *
+                  <input type="tel" name="phoneNumber" class="form-control" placeholder="+91 98765 43210" required />
+                </label>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Email Address *
+                  <input type="email" name="email" class="form-control" placeholder="you@company.com" required />
+                </label>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label>Project Name *
+                  <input type="text" name="projectName" class="form-control" placeholder="Website or project name" required />
+                </label>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Message / Query *
+                <textarea name="message" rows="4" class="form-control" placeholder="Tell us about your website, SEO goals, or query..." required></textarea>
+              </label>
+              <span class="form-error" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="btn btn--primary sc-inline-submit">
+              Submit Enquiry
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+            </button>
+            <div class="sc-inline-status form-success" role="status" aria-live="polite">
+              <strong>Almost done:</strong> Your email application will open with your enquiry details. Please review and press <strong>Send</strong> in your email app to deliver it to <a class="sc-inline-mailto" href="mailto:contact@shiprachauhan.com" style="text-decoration:underline;font-weight:700;">contact@shiprachauhan.com</a>.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -479,7 +599,6 @@
       <div class="footer-grid">
         <div>
           <a href="../index.html" class="brand footer-brand">
-            <span class="brand__mark" aria-hidden="true">SC</span>
             <span>Shipra Chauhan<span class="brand__sub" style="color:#FCE4EC;">SEO Consultant</span></span>
           </a>
           <p class="footer-desc">Helping businesses build strong search foundations, attract high-intent organic traffic, and grow sustainably through smart SEO strategies.</p>
@@ -525,6 +644,6 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
   </button>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js?v=3d29" defer></script>
 </body>
 </html>

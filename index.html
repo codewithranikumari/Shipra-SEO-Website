@@ -9,13 +9,20 @@
     content="Shipra Chauhan delivers SEO services in Delhi built around turning search traffic into paying customers. Technical SEO, On-Page SEO, Off-Page SEO, GEO, and Local SEO Delhi NCR." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
+  <link rel="preload" as="style"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+    onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet" />
+  </noscript>
+  <link rel="preload" as="style" href="css/styles.css?v=3d29" />
+  <link rel="stylesheet" href="css/styles.css?v=3d29" />
+  <link rel="preload" as="image" href="assets/images/hero-home.webp" fetchpriority="high" />
 </head>
 
-<body>
+<body data-page="home">
   <!-- Fixed & Shrinking Header: Top Bar + Navigation -->
   <header class="site-header">
     <div class="top-bar">
@@ -27,13 +34,19 @@
           </span>
         </div>
         <div class="top-bar__right">
-          <a href="mailto:hello@shiprachauhan.example" class="top-bar__email" aria-label="Email Shipra Chauhan">
+          <a href="tel:+919718159724" class="top-bar__email top-bar__phone" aria-label="Call Shipra Chauhan"><svg
+              width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>+91 97181 59724</a>
+          <a href="mailto:contact@shiprachauhan.com" class="top-bar__email" aria-label="Email Shipra Chauhan">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="2" />
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
             </svg>
-            hello@shiprachauhan.example
+            contact@shiprachauhan.com
           </a>
           <div class="top-bar__socials">
             <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="top-bar__social-link"
@@ -60,7 +73,6 @@
     <nav class="navbar" aria-label="Main Navigation">
       <div class="container navbar__inner">
         <a href="index.html" class="brand">
-          <span class="brand__mark" aria-hidden="true">SC</span>
           <span>
             Shipra Chauhan
             <span class="brand__sub">SEO Consultant</span>
@@ -97,18 +109,6 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer__panel">
-      <div class="mobile-drawer__header">
-        <span class="brand">
-          <span class="brand__mark" aria-hidden="true">SC</span>
-          <span>Shipra Chauhan</span>
-        </span>
-        <button type="button" class="mobile-drawer__close" aria-label="Close navigation menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
       <div class="mobile-drawer__links">
         <a href="index.html" class="mobile-drawer__link is-active">Home</a>
         <a href="about.html" class="mobile-drawer__link">About</a>
@@ -188,8 +188,8 @@
           <div class="hero-media-stack">
             <!-- Shipra Chauhan Portrait (Unobstructed Face) -->
             <div class="hero__portrait-frame hero__portrait-frame--clean">
-              <img src="assets/images/hero-home.webp" alt="Shipra Chauhan - SEO Consultant" class="hero__portrait-img"
-                width="430" height="450" />
+              <img fetchpriority="high" decoding="sync" src="assets/images/hero-home.webp"
+                alt="Shipra Chauhan - SEO Consultant" class="hero__portrait-img" width="430" height="450" />
               <div class="hero__portrait-footer">
                 <div>
                   <div class="hero__portrait-name">Shipra Chauhan</div>
@@ -266,14 +266,14 @@
           </div>
         </div>
 
-        <div class="about-split">
+        <div class="about-split full-funnel-hero-row">
           <div class="about-visual" data-reveal="left">
             <div class="about-visual__img-wrap">
-              <img src="assets/images/seo-workspace.jpg"
+              <img decoding="async" loading="lazy" src="assets/images/seo-workspace.webp"
                 alt="Full-Funnel Search Engine Optimization Delhi to Accelerate Organic Traffic Growth"
                 class="about-visual__img" data-parallax="0.06" width="560" height="420" />
             </div>
-            <div class="about-visual__badge" style="max-width:340px;">
+            <div class="about-visual__badge">
               <div
                 style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--cherry);margin-bottom:4px;">
                 Connected Organic System
@@ -284,44 +284,21 @@
             </div>
           </div>
 
-          <div data-reveal="right">
+          <div class="full-funnel-copy" data-reveal="right">
             <span class="eyebrow">SYSTEM ARCHITECTURE // 01 &middot; FULL-FUNNEL</span>
             <h2 class="section-title">Full-Funnel Search Engine Optimization Delhi to Accelerate Organic Traffic Growth
             </h2>
-            <p class="section-subtitle" style="margin-bottom:16px;">
+            <p class="section-subtitle" style="margin-bottom:14px;">
               Search engine optimization in Delhi only works when every layer of the strategy supports the others. A
               site can have flawless on-page content and still lose to a competitor with stronger backlinks, or rank
               well but convert poorly because of technical issues slowing it down. This is why organic traffic growth
               needs to be approached as one connected system &mdash; technical foundation, content, authority building,
               and now, visibility inside AI-generated search results.
             </p>
-            <p style="color:var(--charcoal-soft);margin-bottom:24px;">
+            <p style="color:var(--charcoal-soft);margin-bottom:22px;">
               The best SEO services in Delhi don't chase quick wins. They build a foundation that keeps compounding
               &mdash; each month's work making the next month's results easier to achieve.
             </p>
-
-            <div style="display:grid;gap:14px;margin-bottom:28px;">
-              <div
-                style="background:var(--cream);border:1px solid var(--border-cream);border-left:4px solid var(--cherry);border-radius:var(--radius-md);padding:16px 18px;">
-                <h3 style="font-size:1rem;margin-bottom:4px;">01 &mdash; Top-of-Funnel (Awareness &amp; Crawlability)
-                </h3>
-                <p style="font-size:0.9rem;color:var(--charcoal-soft);">Ensuring site infrastructure, Core Web Vitals,
-                  and broad search intent capture qualify your brand for immediate indexation.</p>
-              </div>
-              <div
-                style="background:var(--cream);border:1px solid var(--border-cream);border-left:4px solid var(--cherry);border-radius:var(--radius-md);padding:16px 18px;">
-                <h3 style="font-size:1rem;margin-bottom:4px;">02 &mdash; Middle-of-Funnel (Commercial Evaluation)</h3>
-                <p style="font-size:0.9rem;color:var(--charcoal-soft);">Targeting buyer-intent comparisons, entity
-                  graphs, and in-depth category authority to outrank stagnant competitors.</p>
-              </div>
-              <div
-                style="background:var(--cream);border:1px solid var(--border-cream);border-left:4px solid var(--cherry);border-radius:var(--radius-md);padding:16px 18px;">
-                <h3 style="font-size:1rem;margin-bottom:4px;">03 &mdash; Bottom-of-Funnel (High-Intent Conversion)</h3>
-                <p style="font-size:0.9rem;color:var(--charcoal-soft);">Converting high-value transactional searches
-                  into direct inquiries, client bookings, and recurring store revenue.</p>
-              </div>
-            </div>
-
             <a href="services/technical-seo.html" class="btn btn--primary">
               Explore Technical Foundations
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -336,20 +313,23 @@
     <!-- 04 Core Disciplines // High-Impact Deliverables -->
     <section class="section section--cream" id="services">
       <div class="container">
-        <div class="section-header"
-          style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;max-width:none;gap:20px;"
-          data-reveal>
-          <div style="max-width:680px;">
+        <div class="section-header services-header-row" data-reveal>
+          <div class="services-header-copy">
             <span class="eyebrow">04 CORE DISCIPLINES // HIGH-IMPACT DELIVERABLES</span>
             <h2 class="section-title">Integrated Search Optimization Across Every Essential Layer</h2>
-            <p class="section-subtitle">
+            <p class="section-subtitle" style="margin-bottom:20px;">
               From technical infrastructure and page architecture to authority acquisition and AI citability, every
               engagement is tailored for verifiable commercial growth.
             </p>
+            <a href="services.html" class="btn--services">
+              Explore All Services <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
-          <a href="services.html" class="btn--services">
-            Explore All Services <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-          </a>
+          <div class="services-header-visual">
+            <img decoding="async" src="assets/images/technical-hero.webp"
+              alt="Integrated Search Optimization Architecture and Performance Analytics"
+              class="services-header-visual__img" width="520" height="360" loading="lazy" />
+          </div>
         </div>
 
         <div class="services-bento">
@@ -483,15 +463,28 @@
     <!-- Strategy by Stage // Startups · SMEs · Ecommerce -->
     <section class="section section--white" id="strategy-by-stage">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <span class="eyebrow">STRATEGY BY STAGE // STARTUPS &middot; SMES &middot; ECOMMERCE</span>
-          <h2 class="section-title">Custom Website Ranking Services Delhi for Startups, SMEs &amp; Ecommerce</h2>
-          <p class="section-subtitle">
-            Different businesses need different SEO approaches. A newly launched startup with a limited budget needs a
-            different strategy than an established ecommerce store trying to defend market share. Website ranking
-            services in Delhi should be built around where a business actually is &mdash; not a one-size-fits-all
-            package.
-          </p>
+        <div class="section-header ranking-header-row" data-reveal>
+          <div class="ranking-header-copy">
+            <span class="eyebrow">STRATEGY BY STAGE // STARTUPS &middot; SMES &middot; ECOMMERCE</span>
+            <h2 class="section-title">Custom Website Ranking Services Delhi for Startups, SMEs &amp; Ecommerce</h2>
+            <p class="section-subtitle" style="margin-bottom:20px;">
+              Different businesses need different SEO approaches. A newly launched startup with a limited budget needs a
+              different strategy than an established ecommerce store trying to defend market share. Website ranking
+              services in Delhi should be built around where a business actually is &mdash; not a one-size-fits-all
+              package.
+            </p>
+            <a href="contact.html" class="btn btn--primary">
+              Book a Consultation
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+          <div class="ranking-header-visual">
+            <img decoding="async" src="assets/images/ecommerce-hero.webp"
+              alt="Custom Website Ranking Services for Startups, SMEs and Ecommerce" class="ranking-header-visual__img"
+              width="520" height="360" loading="lazy" />
+          </div>
         </div>
 
         <div class="blog-grid">
@@ -518,6 +511,9 @@
                 It's to build early wins that create momentum and prove the strategy works before scaling spend.
               </p>
             </div>
+            <a href="services/search-engine-optimization.html" class="btn--services" style="align-self:flex-start;">
+              Startup SEO Strategy <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
           </article>
 
           <article class="service-card" style="grid-column:auto;" data-reveal data-delay="80">
@@ -543,6 +539,9 @@
                 for a high-intent local query, it keeps generating leads without an ongoing spend per click.
               </p>
             </div>
+            <a href="services/local-seo.html" class="btn--services" style="align-self:flex-start;">
+              Small Business SEO Strategy <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
           </article>
 
           <article class="service-card" style="grid-column:auto;" data-reveal data-delay="160">
@@ -582,15 +581,22 @@
     <!-- Geographic Expansion // Delhi NCR Hubs -->
     <section class="section section--cream" id="delhi-ncr">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <span class="eyebrow">GEOGRAPHIC EXPANSION // DELHI NCR HUBS</span>
-          <h2 class="section-title">Hyperlocal Delhi SEO Coverage: Dominating High-Value Business Hubs</h2>
-          <p class="section-subtitle">
-            Searching "SEO agency near me" produces different results depending on which part of Delhi a search is
-            coming from. Local SEO in Delhi requires more than a single generic city-wide strategy &mdash; it means
-            understanding how competition and search behavior differ across the city's key business hubs, and building
-            website visibility that holds up in each one.
-          </p>
+        <div class="section-header delhi-ncr-header-row" data-reveal>
+          <div class="delhi-ncr-header-copy">
+            <span class="eyebrow">GEOGRAPHIC EXPANSION // DELHI NCR HUBS</span>
+            <h2 class="section-title">Hyperlocal Delhi SEO Coverage: Dominating High-Value Business Hubs</h2>
+            <p class="section-subtitle">
+              Searching "SEO agency near me" produces different results depending on which part of Delhi a search is
+              coming from. Local SEO in Delhi requires more than a single generic city-wide strategy &mdash; it means
+              understanding how competition and search behavior differ across the city's key business hubs, and building
+              website visibility that holds up in each one.
+            </p>
+          </div>
+          <div class="delhi-ncr-header-visual">
+            <img decoding="async" src="assets/images/local-hero.webp"
+              alt="Hyperlocal Delhi SEO Coverage and Local Business Map Pack Visibility"
+              class="delhi-ncr-header-visual__img" width="540" height="360" loading="lazy" />
+          </div>
         </div>
 
         <div class="blog-grid">
@@ -605,7 +611,7 @@
                 </div>
                 <span class="service-card__num">01</span>
               </div>
-              <h3 class="service-card__title">01 &mdash; Premier SEO Agency South Delhi &amp; SEO Services Connaught
+              <h3 class="service-card__title">Premier SEO Agency South Delhi &amp; SEO Services Connaught
                 Place Delhi</h3>
               <p class="service-card__desc">
                 South Delhi and Connaught Place carry some of the highest business density &mdash; and highest SEO
@@ -627,7 +633,7 @@
                 </div>
                 <span class="service-card__num">02</span>
               </div>
-              <h3 class="service-card__title">02 &mdash; Leading SEO Company Rohini Delhi &amp; SEO Expert Dwarka Delhi
+              <h3 class="service-card__title">Leading SEO Company Rohini Delhi &amp; SEO Expert Dwarka Delhi
               </h3>
               <p class="service-card__desc">
                 Rohini and Dwarka have their own distinct local search patterns, often with less saturated competition
@@ -648,7 +654,7 @@
                 </div>
                 <span class="service-card__num">03</span>
               </div>
-              <h3 class="service-card__title">03 &mdash; Dedicated SEO Consultant Karol Bagh with Local SEO Audit
+              <h3 class="service-card__title">Dedicated SEO Consultant Karol Bagh with Local SEO Audit
                 Workflows</h3>
               <p class="service-card__desc">
                 Karol Bagh's mix of retail and commercial businesses means local search intent here skews heavily
@@ -665,7 +671,7 @@
     <!-- Algorithmic Analysis // SEO vs SEM -->
     <section class="section section--white" id="seo-vs-sem">
       <div class="container">
-        <div class="section-header" data-reveal>
+        <div class="section-header section-header--center" data-reveal>
           <span class="eyebrow">ALGORITHMIC ANALYSIS // SEO VS SEM</span>
           <h2 class="section-title">How SEO Works Against Modern Google Algorithm Systems</h2>
           <p class="section-subtitle">
@@ -744,7 +750,7 @@
     <!-- Practitioner Integrity // Why Choose Shipra Chauhan -->
     <section class="section section--cream" id="why-choose">
       <div class="container">
-        <div class="section-header" data-reveal>
+        <div class="section-header section-header--center" data-reveal>
           <span class="eyebrow">PRACTITIONER INTEGRITY // VERIFIED STANDARDS</span>
           <h2 class="section-title">Why Choose Shipra Chauhan &mdash; Top SEO Expert Delhi 2026</h2>
           <p class="section-subtitle">
@@ -786,12 +792,17 @@
       </div>
     </section>
 
-    <!-- FAQ Section (All 9 Questions & Complete Answers) -->
-    <section class="section section--white" id="faq">
+    <!-- FAQ Section (All 9 Questions & Complete Answers — Matching About Page Master FAQ) -->
+    <section class="section section--cream" id="faq">
       <div class="container faq-layout">
         <div class="faq-sticky" data-reveal="left">
           <span class="eyebrow">08 // INQUIRIES &amp; ADVISORY // FREQUENTLY ASKED QUESTIONS</span>
           <h2 class="section-title">Frequently Asked Questions About SEO Services in Delhi</h2>
+          <div class="faq-heading-accent" aria-hidden="true">
+            <span class="faq-heading-accent__line"></span>
+            <span class="faq-heading-accent__dot"></span>
+            <span class="faq-heading-accent__line faq-heading-accent__line--short"></span>
+          </div>
           <p class="section-subtitle" style="margin-bottom:26px;">
             Clear, direct answers regarding organic search strategy, algorithm adaptation, timelines, and costs.
           </p>
@@ -801,6 +812,11 @@
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
           </a>
+          <div class="faq-visual">
+            <img decoding="async" src="assets/images/blog-seo-strategy.webp"
+              alt="SEO Strategy and Organic Search Performance Analytics" class="faq-visual__img" width="520"
+              height="360" loading="lazy" />
+          </div>
         </div>
 
         <div class="faq-list" data-reveal="right">
@@ -983,6 +999,72 @@
         </div>
       </div>
     </section>
+
+    <!-- Inline Contact / Enquiry Form (After FAQ, Before Footer) -->
+    <section class="section section--cream inline-enquiry-section" id="inline-enquiry">
+      <div class="container">
+        <div class="inline-enquiry-card">
+          <div class="inline-enquiry-card__header">
+            <span class="eyebrow">Direct Enquiry</span>
+            <h2 class="section-title" style="margin-bottom:8px;">Send Your SEO &amp; GEO Enquiry</h2>
+            <p class="section-subtitle">
+              Fill out the details below and submit to open your email application pre-filled with your message for
+              Shipra Chauhan.
+            </p>
+          </div>
+          <form class="sc-inline-enquiry-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Full Name *
+                  <input type="text" name="fullName" class="form-control" placeholder="Enter your full name" required />
+                </label>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label>Phone Number *
+                  <input type="tel" name="phoneNumber" class="form-control" placeholder="+91 98765 43210" required />
+                </label>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Email Address *
+                  <input type="email" name="email" class="form-control" placeholder="you@company.com" required />
+                </label>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label>Project Name *
+                  <input type="text" name="projectName" class="form-control" placeholder="Website or project name"
+                    required />
+                </label>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Message / Query *
+                <textarea name="message" rows="4" class="form-control"
+                  placeholder="Tell us about your website, SEO goals, or query..." required></textarea>
+              </label>
+              <span class="form-error" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="btn btn--primary sc-inline-submit">
+              Submit Enquiry
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div class="sc-inline-status form-success" role="status" aria-live="polite">
+              <strong>Almost done:</strong> Your email application will open with your enquiry details. Please review
+              and press <strong>Send</strong> in your email app to deliver it to <a class="sc-inline-mailto"
+                href="mailto:contact@shiprachauhan.com"
+                style="text-decoration:underline;font-weight:700;">contact@shiprachauhan.com</a>.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -991,7 +1073,6 @@
       <div class="footer-grid">
         <div>
           <a href="index.html" class="brand footer-brand">
-            <span class="brand__mark" aria-hidden="true">SC</span>
             <span>
               Shipra Chauhan
               <span class="brand__sub" style="color:#FCE4EC;">SEO Consultant</span>
@@ -1047,7 +1128,7 @@
         <div>
           <h3 class="footer-heading">Contact Info</h3>
           <ul class="footer-links">
-            <li><a href="mailto:hello@shiprachauhan.example">hello@shiprachauhan.example</a></li>
+            <li><a href="mailto:contact@shiprachauhan.com">contact@shiprachauhan.com</a></li>
             <li><span>+91 00000 00000 (Placeholder)</span></li>
             <li><span>Remote / Worldwide Consulting</span></li>
             <li><a href="contact.html" style="color:#FCE4EC;font-weight:600;">Book a Consultation &rarr;</a></li>
@@ -1070,7 +1151,7 @@
     </svg>
   </button>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=3d29" defer></script>
 </body>
 
 </html>
