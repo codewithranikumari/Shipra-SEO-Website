@@ -643,66 +643,68 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 13. Advanced 3D Tilt, Specular Lighting & Magnetic CTAs (Desktop Only)
   const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-  if (!prefersReducedMotion && isFinePointer) {
-    // 13a-bis. Inject Visible 3D Floating Stage into Every Hero & Page Hero
-    document.querySelectorAll('.hero, .page-hero').forEach((heroEl) => {
-      if (heroEl.querySelector('.hero-3d-stage')) return;
-      const stage = document.createElement('div');
-      stage.className = 'hero-3d-stage';
-      stage.setAttribute('aria-hidden', 'true');
-      stage.innerHTML = `
-        <div class="hero-red-glow-layer"></div>
-        <div class="hero-3d-ring"></div>
-        <div class="hero-3d-orb hero-3d-orb--a"></div>
-        <div class="hero-3d-orb hero-3d-orb--b"></div>
-        <div class="hero-3d-diamond"></div>
-      `;
-      heroEl.prepend(stage);
-    });
+  const runIdle = (fn) => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(fn, { timeout: 250 });
+    else setTimeout(fn, 60);
+  };
 
-    // 13b. Spotlight Hover (no 3D tilt, no card movement or cursor-tracking rotation)
-    const spotlightSelector = [
-      '.service-card',
-      '.service-showcase-card',
-      '.service-featured-showcase',
-      '.blog-card',
-      '.contact-detail-card',
-      '.methodology-card',
-      '.stat-box',
-      '.hero-signal-card'
-    ].join(', ');
-
-    document.querySelectorAll(spotlightSelector).forEach((card) => {
-      card.classList.add('sc-spotlight-card');
-
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const px = ((e.clientX - rect.left) / rect.width) * 100;
-        const py = ((e.clientY - rect.top) / rect.height) * 100;
-        card.style.setProperty('--spot-x', `${px.toFixed(1)}%`);
-        card.style.setProperty('--spot-y', `${py.toFixed(1)}%`);
+  runIdle(() => {
+    if (!prefersReducedMotion && isFinePointer) {
+      // 13a-bis. Inject Visible 3D Floating Stage into Every Hero & Page Hero
+      document.querySelectorAll('.hero, .page-hero').forEach((heroEl) => {
+        if (heroEl.querySelector('.hero-3d-stage')) return;
+        const stage = document.createElement('div');
+        stage.className = 'hero-3d-stage';
+        stage.setAttribute('aria-hidden', 'true');
+        stage.innerHTML = `
+          <div class="hero-red-glow-layer"></div>
+          <div class="hero-3d-ring"></div>
+          <div class="hero-3d-orb hero-3d-orb--a"></div>
+          <div class="hero-3d-orb hero-3d-orb--b"></div>
+          <div class="hero-3d-diamond"></div>
+        `;
+        heroEl.prepend(stage);
       });
-    });
 
-    // 13c. Hover-slide/magnetic pull intentionally disabled on CTA buttons
-    // (buttons stay fixed in place with glow, shadow, and color transitions)
+      // 13b. Spotlight Hover (no 3D tilt, no card movement or cursor-tracking rotation)
+      const spotlightSelector = [
+        '.service-card',
+        '.service-showcase-card',
+        '.service-featured-showcase',
+        '.blog-card',
+        '.contact-detail-card',
+        '.methodology-card',
+        '.stat-box',
+        '.hero-signal-card'
+      ].join(', ');
 
-    // 13d. Cursor-driven hero parallax tilt disabled (scroll-linked image parallax only)
-  }
+      document.querySelectorAll(spotlightSelector).forEach((card) => {
+        card.classList.add('sc-spotlight-card');
 
-  // 14. Distinct Varied Entrance Animations Per Box (No 3D Tilt, No Consecutive Repeats)
-  if (!prefersReducedMotion) {
-    const animVariants = ['fade-up', 'fade-left', 'zoom-in', 'fade-right', 'flip-y', 'depth-zoom', 'flip-x', 'rotate-in'];
-    const animTargets = document.querySelectorAll(
-      '.service-card[data-reveal]:not(.sc-coverflow__card), .service-showcase-card[data-reveal], .service-featured-showcase[data-reveal], .blog-card[data-reveal], .stat-box[data-reveal], .contact-detail-card[data-reveal], .methodology-card[data-reveal]'
-    );
-    animTargets.forEach((el, idx) => {
-      const variant = animVariants[idx % animVariants.length];
-      el.setAttribute('data-anim', variant);
-      el.setAttribute('data-delay', String((idx % 3) * 110));
-    });
-  }
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const px = ((e.clientX - rect.left) / rect.width) * 100;
+          const py = ((e.clientY - rect.top) / rect.height) * 100;
+          card.style.setProperty('--spot-x', `${px.toFixed(1)}%`);
+          card.style.setProperty('--spot-y', `${py.toFixed(1)}%`);
+        });
+      });
+    }
+
+    // 14. Distinct Varied Entrance Animations Per Box (No 3D Tilt, No Consecutive Repeats)
+    if (!prefersReducedMotion) {
+      const animVariants = ['fade-up', 'fade-left', 'zoom-in', 'fade-right', 'flip-y', 'depth-zoom', 'flip-x', 'rotate-in'];
+      const animTargets = document.querySelectorAll(
+        '.service-card[data-reveal]:not(.sc-coverflow__card), .service-showcase-card[data-reveal], .service-featured-showcase[data-reveal], .blog-card[data-reveal], .stat-box[data-reveal], .contact-detail-card[data-reveal], .methodology-card[data-reveal]'
+      );
+      animTargets.forEach((el, idx) => {
+        const variant = animVariants[idx % animVariants.length];
+        el.setAttribute('data-anim', variant);
+        el.setAttribute('data-delay', String((idx % 3) * 110));
+      });
+    }
+  });
 
   // 15. Professional FAQ-Based Chatbot Widget (Automated, Not Live Human Support)
   if (!document.getElementById('scChatbotToggle')) {
@@ -1056,8 +1058,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // B: Realistic Interactive 3D Page-Flip Magazine (services.html)
+    // B: Scroll-Controlled Vertical Diary-Style 3D Page-Flip (services.html)
     const bookFlip = document.getElementById('scPageFlip');
+    const diaryTrack = document.getElementById('scDiaryTrack');
     if (bookFlip) {
       const pages = Array.from(bookFlip.querySelectorAll('.sc-flip-page'));
       const indexBtns = Array.from(bookFlip.querySelectorAll('.sc-book-index__btn'));
@@ -1065,7 +1068,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const nextBtn = document.getElementById('scFlipNext');
       const counterEl = document.getElementById('scFlipCounter');
       const dotsWrap = document.getElementById('scFlipDots');
+      const total = pages.length;
       let currentPage = 0;
+      let scrollTick = false;
 
       const dots = pages.map((_, i) => {
         const dot = document.createElement('button');
@@ -1077,27 +1082,72 @@ document.addEventListener('DOMContentLoaded', () => {
         return dot;
       });
 
-      const renderBook = () => {
-        const total = pages.length;
-        pages.forEach((pg, i) => {
-          const isTurned = i < currentPage;
-          const isActive = i === currentPage;
-          pg.classList.toggle('is-turned', isTurned);
-          pg.classList.toggle('is-active', isActive);
-          // Stack unturned pages cleanly front-to-back, and turned pages back-to-front
-          pg.style.zIndex = isTurned ? String(i + 1) : String(total - i + 10);
-        });
-        indexBtns.forEach((b, i) => b.classList.toggle('is-active', i === currentPage));
-        dots.forEach((d, i) => d.classList.toggle('is-active', i === currentPage));
+      const updateIndicators = (activeIdx) => {
+        indexBtns.forEach((b, i) => b.classList.toggle('is-active', i === activeIdx));
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
         if (counterEl) {
-          counterEl.textContent = `Page ${String(currentPage + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+          counterEl.textContent = `Page ${String(activeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
         }
       };
 
+      const renderDiscreteBook = () => {
+        pages.forEach((pg, i) => {
+          const isTurned = i < currentPage;
+          const isActive = i === currentPage;
+          pg.style.transform = '';
+          pg.style.opacity = '';
+          pg.classList.toggle('is-turned', isTurned);
+          pg.classList.toggle('is-active', isActive);
+          pg.style.zIndex = isTurned ? String(i + 1) : String(total - i + 10);
+        });
+        updateIndicators(currentPage);
+      };
+
+      const syncDiaryFromScroll = () => {
+        scrollTick = false;
+        if (!diaryTrack || window.innerWidth <= 960 || prefersReducedMotion) return;
+        const rect = diaryTrack.getBoundingClientRect();
+        const scrollable = Math.max(1, diaryTrack.offsetHeight - bookFlip.offsetHeight - 96);
+        const scrolled = Math.min(Math.max(0, 96 - rect.top), scrollable);
+        const progress = scrolled / scrollable; // 0..1 across 6 pages (5 flips)
+        const exactPos = progress * (total - 1);
+        const activeIdx = Math.min(total - 1, Math.floor(exactPos + 0.001));
+        const frac = exactPos - Math.floor(exactPos);
+        currentPage = Math.min(total - 1, Math.round(exactPos));
+
+        pages.forEach((pg, i) => {
+          pg.classList.remove('is-turned', 'is-active');
+          if (i < activeIdx) {
+            pg.classList.add('is-turned');
+            pg.style.transform = 'rotateX(176deg) scaleY(0.97)';
+            pg.style.opacity = '0';
+            pg.style.zIndex = String(i + 1);
+          } else if (i === activeIdx) {
+            pg.classList.add('is-active');
+            const angle = activeIdx < total - 1 ? frac * 176 : 0;
+            pg.style.transform = `rotateX(${angle.toFixed(1)}deg)`;
+            pg.style.opacity = angle > 95 ? String(Math.max(0, 1 - (angle - 95) / 65)) : '1';
+            pg.style.zIndex = String(total + 12);
+          } else {
+            pg.style.transform = 'rotateX(0deg)';
+            pg.style.opacity = '1';
+            pg.style.zIndex = String(total - i + 10);
+          }
+        });
+        updateIndicators(currentPage);
+      };
+
       const flipTo = (idx) => {
-        const total = pages.length;
-        currentPage = ((idx % total) + total) % total;
-        renderBook();
+        const targetIdx = ((idx % total) + total) % total;
+        currentPage = targetIdx;
+        if (diaryTrack && window.innerWidth > 960 && !prefersReducedMotion) {
+          const scrollable = Math.max(1, diaryTrack.offsetHeight - bookFlip.offsetHeight - 96);
+          const trackTop = window.scrollY + diaryTrack.getBoundingClientRect().top - 96;
+          const targetY = trackTop + (targetIdx / (total - 1)) * scrollable;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        } else {
+          renderDiscreteBook();
+        }
       };
 
       if (prevBtn) prevBtn.addEventListener('click', () => flipTo(currentPage - 1));
@@ -1110,11 +1160,23 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       bookFlip.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') flipTo(currentPage - 1);
-        else if (e.key === 'ArrowRight') flipTo(currentPage + 1);
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') flipTo(currentPage - 1);
+        else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') flipTo(currentPage + 1);
       });
 
-      renderBook();
+      window.addEventListener('scroll', () => {
+        if (scrollTick) return;
+        scrollTick = true;
+        window.requestAnimationFrame(syncDiaryFromScroll);
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth <= 960) renderDiscreteBook();
+        else syncDiaryFromScroll();
+      }, { passive: true });
+
+      if (window.innerWidth > 960 && !prefersReducedMotion) syncDiaryFromScroll();
+      else renderDiscreteBook();
     }
 
     // B2: Reusable 3D Coverflow Carousel (#techAuditCoverflow & #offpageCoverflow)
@@ -1241,17 +1303,24 @@ document.addEventListener('DOMContentLoaded', () => {
       updateSlider();
     }
 
-    // C: Horizontal Scroll Storytelling Navigation (about.html)
-    const storyWrap = document.getElementById('scExperienceTrack');
-    if (storyWrap) {
-      const track = storyWrap.querySelector('.sc-story-track');
-      const sPrev = document.getElementById('scStoryPrev');
-      const sNext = document.getElementById('scStoryNext');
-      if (track && sPrev && sNext) {
-        const step = () => Math.min(360, track.clientWidth * 0.8);
-        sPrev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-        sNext.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-      }
+    // C: Floating WhatsApp & Phone Contact Buttons (All Pages)
+    if (!document.querySelector('.sc-floating-contacts')) {
+      const floatWrap = document.createElement('div');
+      floatWrap.className = 'sc-floating-contacts';
+      floatWrap.setAttribute('aria-label', 'Direct Contact Actions');
+      floatWrap.innerHTML = `
+        <a href="https://wa.me/919718159724" target="_blank" rel="noopener noreferrer" class="sc-float-btn sc-float-btn--wa" aria-label="Chat on WhatsApp (+91 97181 59724)" title="Chat on WhatsApp">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.58 1.97 1.09.97 2.01 1.27 2.3 1.41.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+        </a>
+        <a href="tel:+919718159724" class="sc-float-btn sc-float-btn--phone" aria-label="Call +91 97181 59724" title="Call +91 97181 59724">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </a>
+      `;
+      document.body.appendChild(floatWrap);
     }
 
     // H: Smooth Count-Up Animation for Verified Metrics
